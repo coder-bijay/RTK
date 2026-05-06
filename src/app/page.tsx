@@ -1,25 +1,19 @@
 "use client";
 
-import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/storeHooks";
-import { fetchUsers } from "./store/features/users/usersSlice";
+import { useGetUsersQuery } from "../store/features/users/usersApi";
 
 const UsersPage = () => {
-  const dispatch = useAppDispatch();
-  const { data, loading, error } = useAppSelector((state) => state.getUsers);
+  const { data, isLoading, error, isFetching } = useGetUsersQuery();
 
-  useEffect(() => {
-    dispatch(fetchUsers());
-  }, []);
+  if (isLoading) return <p>Loading...</p>;
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (error) return <p>Error loading users</p>;
 
   return (
     <div>
       <h1>Users</h1>
-
-      {data.map((user) => (
+      {isFetching && <p>Refreshing...</p>}
+      {data?.map((user) => (
         <div key={user.id}>
           <p>Name: {user.name}</p>
           <p>Email: {user.email}</p>

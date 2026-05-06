@@ -1,8 +1,8 @@
 import { combineReducers } from "@reduxjs/toolkit";
-import getUsersSlice from "@/app/store/features/users/usersSlice";
+import { usersApi } from "./users/usersApi";
 
 const rootReducer = combineReducers({
-  getUsers: getUsersSlice,
+  [usersApi.reducerPath]: usersApi.reducer,
 });
 
 export default rootReducer;
